@@ -8,7 +8,7 @@ export async function GET(
   const { key } = await params
   const objectKey = key.join('/')
 
-  const object = await env.MESSAGE_ASSETS.get(objectKey)
+  const object = await env.USERS_ASSETS.get(objectKey)
   if (!object) {
     return new Response('Not found', { status: 404 })
   }
