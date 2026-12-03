@@ -26,7 +26,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     const body = new FixedLengthStream(contentLength)
     request.body.pipeTo(body.writable)
 
-    await env.MESSAGE_ASSETS.put(key, body.readable, {
+    await env.USERS_ASSETS.put(key, body.readable, {
       httpMetadata: { contentType },
     })
 
