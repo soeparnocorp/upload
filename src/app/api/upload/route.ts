@@ -20,7 +20,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: 'No file provided' }, { status: 400 })
   }
 
-  const key = `uploads/${crypto.randomUUID()}-${filename}`
+  const key = `upload/${crypto.randomUUID()}-${filename}`
 
   try {
     const body = new FixedLengthStream(contentLength)
